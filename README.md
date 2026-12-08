@@ -1,10 +1,10 @@
 # Daymark React frontend
 
-This React app uses the FastAPI service in `../`.
+This React app uses the FastAPI service in the separate `TodoApp` repository.
 
 ## Start the API
 
-From `fastapi/TodoApp`, activate your Python environment and run:
+From the backend `TodoApp` folder, activate your Python environment and run:
 
 ```bash
 uvicorn main:app --reload
@@ -14,7 +14,7 @@ The API should be available at `http://localhost:8000` for local development. Se
 
 ## Start the React app
 
-From `fastapi/frontend`, install dependencies and start Vite:
+From the `TodoFEApp` folder, install dependencies and start Vite:
 
 ```bash
 npm install
@@ -25,6 +25,6 @@ Open the local URL printed by Vite (normally `http://localhost:5173`). The UI su
 
 ## Render deployment
 
-Deploy `fastapi/frontend` as a Render Static Site with build command `npm install && npm run build` and publish directory `dist`. Add `VITE_API_URL` to the Static Site's environment variables with the public URL of the FastAPI Render Web Service (for example, `https://your-api.onrender.com`), then deploy. Vite embeds this value during the build.
+Deploy this repository as a Render Static Site with build command `npm install && npm run build` and publish directory `dist`. The frontend defaults to the deployed API at `https://coding-with-roby-deployment.onrender.com`. You can set `VITE_API_URL` on the Static Site to override that value. Vite embeds it during the build, so redeploy after changing it.
 
-On the FastAPI Render Web Service, set `CORS_ORIGINS` to the frontend's public Render URL (for example, `https://your-frontend.onrender.com`). For multiple frontends, separate the full origins with commas. The backend also allows the local Vite origins by default when `CORS_ORIGINS` is unset.
+The FastAPI backend must allow `https://todofeapp.onrender.com` in `CORS_ORIGINS`. If unset, the backend code allows this deployed frontend and the local Vite origins. If you set `CORS_ORIGINS` in Render, include the full frontend origin there; for multiple origins, separate them with commas.

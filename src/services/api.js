@@ -1,8 +1,14 @@
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = (
+  import.meta.env.VITE_API_URL || 'https://coding-with-roby-deployment.onrender.com'
+).replace(/\/$/, '');
 
 export async function request(path, { token, ...options } = {}) {
+  const isFormData = options.body instanceof FormData;
+  const isUrlEncoded = options.body instanceof URLSearchParams;
   const headers = {
-    ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
+    ...(!isFormData
+      ? { 'Content-Type': isUrlEncoded ? 'application/x-www-form-urlencoded' : 'application/json' }
+      : {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...options.headers,
   };
